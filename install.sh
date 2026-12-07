@@ -39,7 +39,7 @@ sudo pacman -Syu --needed --disable-download-timeout "${PACKAGES[@]}"
 
 # Removing cachyos-kde-settings also removes its SDDM files; without them the login
 # screen falls back to X11 and can show a black screen. Restore CachyOS's KDE settings.
-if [[ -x /usr/bin/kwin_wayland && ! -e /usr/lib/sddm/sddm.conf.d/zz-wayland.conf && ! -e /etc/sddm.conf.d/10-cachyos-kde.conf ]]; then
+if [[ "$(readlink /etc/systemd/system/display-manager.service 2> /dev/null)" == */sddm.service && -x /usr/bin/kwin_wayland && ! -e /usr/lib/sddm/sddm.conf.d/zz-wayland.conf && ! -e /etc/sddm.conf.d/10-cachyos-kde.conf ]]; then
     info "Restaurando la configuración de la pantalla de inicio de sesión (SDDM)"
     sudo mkdir -p /etc/sddm.conf.d
     sudo tee /etc/sddm.conf.d/10-cachyos-kde.conf > /dev/null << 'EOF'
