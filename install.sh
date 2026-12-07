@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# Dotfiles installer for CachyOS: Hyprland + Noctalia, gaming apps, terminal and Gentle AI/OpenCode.
+set -euo pipefail
+
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BACKUP_DIR="$HOME/.config/dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
+
+PACKAGES=(
+    # Hyprland + Noctalia (official CachyOS setup)
+    cachyos-hypr-noctalia
+    # Tools used by the keybinds
+    hyprshot playerctl pavucontrol
+    # Gaming: Steam, Heroic, Lutris, Faugus, MangoHud, Gamescope, Proton-CachyOS, Wine
+    cachyos-gaming-meta cachyos-gaming-applications gamemode lib32-gamemode
+    # Apps
+    zen-browser-bin vesktop-bin obs-studio mpv qbittorrent
+    # Terminal
+    fish starship eza zoxide kitty
+    # Needed by Gentle AI / OpenCode
+    git curl nodejs npm
+)
+
+info() { printf '\n\033[1;35m==> %s\033[0m\n' "$*"; }
+
+if [[ $EUID -eq 0 ]]; then
+    echo "No ejecutes este script con sudo ni como root. Ejecútalo como tu usuario normal." >&2
+    exit 1
+fi
+if ! command -v pacman &> /dev/null; then
+    echo "Este script es solo para CachyOS (o Arch Linux)." >&2
+    exit 1
+fi
+
+info "Instalando paquetes (pacman pedirá tu contraseña y confirmación)"
+echo "Si pregunta por un conflicto con cachyos-kde-settings, responde 's': KDE sigue funcionando."
+sudo pacman -Syu --needed --disable-download-timeout "${PACKAGES[@]}"
+
+# Removing cachyos-kde-settings also removes its SDDM files; without them the login
+# screen falls back to X11 and can show a black screen. Restore CachyOS's KDE settings.
+if [[ -x /usr/bin/kwin_wayland && ! -e /usr/lib/sddm/sddm.conf.d/zz-wayland.conf && ! -e /etc/sddm.conf.d/10-cachyos-kde.conf ]]; then
+    info "Restaurando la configuración de la pantalla de inicio de sesión (SDDM)"
+    sudo mkdir -p /etc/sddm.conf.d
+    sudo tee /etc/sddm.conf.d/10-cachyos-kde.conf > /dev/null << 'EOF'
+[General]
+DisplayServer=wayland
+GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell
+
+[Theme]
+Current=breeze
+
+[Wayland]
+CompositorCommand=kwin_wayland --drm --no-lockscreen --no-global-shortcuts --locale1
+EOF
+fi
+
+info "Copiando la configuración base de CachyOS para Hyprland (sin reemplazar archivos existentes)"
+cp -r --update=none /etc/skel/. "$HOME/"
+
+info "Copiando las configuraciones de este repo (respaldo en $BACKUP_DIR)"
+cd "$REPO_DIR/config"
+while IFS= read -r -d '' file; do
+    rel="${file#./}"
+    dest="$HOME/.config/$rel"
+    if [[ -e "$dest" ]] && ! cmp -s "$file" "$dest"; then
+        mkdir -p "$BACKUP_DIR/$(dirname "$rel")"
+        cp -a "$dest" "$BACKUP_DIR/$rel"
+    fi
+    mkdir -p "$(dirname "$dest")"
+    cp "$file" "$dest"
+    echo "  $rel"
+done < <(find . -type f -print0)
+
+info "Instalando Gentle AI y OpenCode"
+if [[ ! -x "$HOME/.local/bin/gentle-ai" ]]; then
+    curl -fsSL https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/scripts/install.sh | bash -s -- --dir "$HOME/.local/bin"
+fi
+"$HOME/.local/bin/gentle-ai" install --agents opencode
+
+if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] && command -v hyprctl &> /dev/null; then
+    hyprctl reload > /dev/null
+fi
+
+info "¡Listo!"
+cat << 'EOF'
+- Si estás en KDE: cierra sesión y en la pantalla de inicio elige "Hyprland (uwsm-managed)".
+- Toca solo la tecla Super para abrir el lanzador de aplicaciones.
+- Abre una terminal nueva para usar el nuevo prompt y OpenCode (comando: opencode).
+- Tus archivos anteriores quedaron respaldados en ~/.config/dotfiles-backup-*.
+EOF
