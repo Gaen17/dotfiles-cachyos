@@ -114,7 +114,7 @@ hl.bind(mainMod .. " + S",                              hl.dsp.workspace.toggle_
 hl.bind("CONTROL + " .. mainMod .. " + SHIFT + Up",     hl.dsp.window.move({ workspace = "special" }), { description = "Enviar al scratchpad" })
 hl.bind("CONTROL + " .. mainMod .. " + SHIFT + Down",   hl.dsp.window.move({ workspace = "e+0" }), { description = "Sacar del scratchpad" })
 hl.bind(mainMod .. " + ALT + S",                        hl.dsp.window.move({ workspace = "special" }), { description = "Enviar al scratchpad" })
-hl.bind(mainMod .. " + I",                              hl.dsp.window.move({ workspace = "special" }), { description = "Minimizar (Super+S para verla)" })
+hl.bind(mainMod .. " + X",                              hl.dsp.window.move({ workspace = "special" }), { description = "Minimizar (Super+S para verla)" })
 
 --------------------------------------------------------------------------------
 ---- 👥 GRUPOS DE VENTANAS

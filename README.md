@@ -42,7 +42,7 @@ Antes de reemplazar cualquier archivo, el script guarda una copia en `~/.config/
 | `Super + W` | Navegador |
 | `Super + E` | Archivos |
 | `Super + Q` | Cerrar ventana |
-| `Super + I` | Minimizar ventana (`Super + S` para verla) |
+| `Super + X` | Minimizar ventana (`Super + S` para verla) |
 | `Super + D` / `Super + F` | Maximizar / pantalla completa |
 | `Super + 1…0` | Cambiar de escritorio |
 | `Super + Alt + 1…0` | Enviar la ventana a otro escritorio |
