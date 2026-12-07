@@ -33,6 +33,13 @@ if ! command -v pacman &> /dev/null; then
     exit 1
 fi
 
+# Vesktop may already come from the AUR or Flatpak; requesting the repo build would conflict or duplicate it
+if pacman -Qi vesktop &> /dev/null || flatpak list --app 2> /dev/null | grep -q dev.vencord.Vesktop; then
+    filtered=()
+    for p in "${PACKAGES[@]}"; do [[ $p == vesktop-bin ]] || filtered+=("$p"); done
+    PACKAGES=("${filtered[@]}")
+fi
+
 info "Instalando paquetes (pacman pedirá tu contraseña y confirmación)"
 echo "Si pregunta por un conflicto con cachyos-kde-settings, responde 's': KDE sigue funcionando."
 sudo pacman -Syu --needed --disable-download-timeout "${PACKAGES[@]}"
