@@ -25,7 +25,7 @@ Funciona tanto si instalaste CachyOS con KDE Plasma como con Hyprland. Si vienes
 ## Qué configura
 
 - **Atajos de teclado** (`hypr/config/binds.lua`)
-- **Reglas de ventanas** (`hypr/config/windowrules.lua`): los juegos de Steam se abren en su propio escritorio de gaming, sin interrumpir lo que estás haciendo.
+- **Reglas de ventanas** (`hypr/config/windowrules.lua`): los juegos de Steam se abren en su propio escritorio de gaming, sin interrumpir lo que estás haciendo. Dolphin se acomoda en mosaico como las demás ventanas, en lugar de flotar encima.
 - **Teclado latinoamericano** (`hypr/config/inputs.lua`): la `@` sale con `AltGr + Q`. Si tu teclado es de España, cambia `latam` por `es`.
 - **Terminal**: prompt de starship, kitty transparente y atajos de git.
 
