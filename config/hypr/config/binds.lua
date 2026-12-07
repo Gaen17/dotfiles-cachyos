@@ -37,20 +37,19 @@ hl.bind(mainMod .. " + SHIFT + Down",                   hl.dsp.window.move({ dir
 
 -- 3. Tamaño y modo de ventana
 -- Redimensionar
-hl.bind(mainMod .. " + minus",                          hl.dsp.exec_cmd("hyprctl dispatch resizeactive -30 0"), { description = "Ancho -30 px" })
-hl.bind(mainMod .. " + equal",                          hl.dsp.exec_cmd("hyprctl dispatch resizeactive 30 0"), { description = "Ancho +30 px" })
-hl.bind(mainMod .. " + SHIFT + minus",                  hl.dsp.exec_cmd("hyprctl dispatch resizeactive 0 -30"), { description = "Alto -30 px" })
-hl.bind(mainMod .. " + SHIFT + equal",                  hl.dsp.exec_cmd("hyprctl dispatch resizeactive 0 30"), { description = "Alto +30 px" })
-hl.bind(mainMod .. " + ALT + Left",                     hl.dsp.exec_cmd("hyprctl dispatch resizeactive -20 0"), { description = "Ancho -20 px" })
-hl.bind(mainMod .. " + ALT + Right",                    hl.dsp.exec_cmd("hyprctl dispatch resizeactive 20 0"), { description = "Ancho +20 px" })
-hl.bind(mainMod .. " + ALT + Up",                       hl.dsp.exec_cmd("hyprctl dispatch resizeactive 0 -20"), { description = "Alto -20 px" })
-hl.bind(mainMod .. " + ALT + Down",                     hl.dsp.exec_cmd("hyprctl dispatch resizeactive 0 20"), { description = "Alto +20 px" })
+hl.bind(mainMod .. " + minus",                          hl.dsp.window.resize({ x = -30, y = 0, relative = true }), { description = "Ancho -30 px" })
+hl.bind(mainMod .. " + equal",                          hl.dsp.window.resize({ x = 30, y = 0, relative = true }), { description = "Ancho +30 px" })
+hl.bind(mainMod .. " + SHIFT + minus",                  hl.dsp.window.resize({ x = 0, y = -30, relative = true }), { description = "Alto -30 px" })
+hl.bind(mainMod .. " + SHIFT + equal",                  hl.dsp.window.resize({ x = 0, y = 30, relative = true }), { description = "Alto +30 px" })
+hl.bind(mainMod .. " + ALT + Left",                     hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { description = "Ancho -20 px" })
+hl.bind(mainMod .. " + ALT + Right",                    hl.dsp.window.resize({ x = 20, y = 0, relative = true }), { description = "Ancho +20 px" })
+hl.bind(mainMod .. " + ALT + Up",                       hl.dsp.window.resize({ x = 0, y = -20, relative = true }), { description = "Alto -20 px" })
+hl.bind(mainMod .. " + ALT + Down",                     hl.dsp.window.resize({ x = 0, y = 20, relative = true }), { description = "Alto +20 px" })
 
 -- Posición y Modos
-hl.bind("CONTROL + " .. mainMod .. " + backslash",      hl.dsp.exec_cmd("hyprctl dispatch centerwindow"), { description = "Centrar ventana" })
-hl.bind("CONTROL + " .. mainMod .. " + ALT + backslash",hl.dsp.exec_cmd("hyprctl dispatch resizeactive exact 55% 70% ; hyprctl dispatch centerwindow"), { description = "Centrar grande" })
-hl.bind(mainMod .. " + ALT + backslash",                hl.dsp.exec_cmd("hyprctl dispatch setfloating ; hyprctl dispatch pin ; hyprctl dispatch resizeactive exact 30% 30%"), { description = "Flotante fija" })
-hl.bind(mainMod .. " + P",                              hl.dsp.exec_cmd("hyprctl dispatch pin"), { description = "Fijar ventana" })
+hl.bind("CONTROL + " .. mainMod .. " + backslash",      hl.dsp.window.center(), { description = "Centrar ventana" })
+hl.bind(mainMod .. " + ALT + backslash",                function() hl.dispatch(hl.dsp.window.float({ action = "toggle" })); hl.dispatch(hl.dsp.window.pin({ action = "toggle" })) end, { description = "Flotante fija" })
+hl.bind(mainMod .. " + P",                              hl.dsp.window.pin({ action = "toggle" }), { description = "Fijar ventana" })
 hl.bind(mainMod .. " + F",                              hl.dsp.window.fullscreen(), { description = "Pantalla completa" })
 hl.bind(mainMod .. " + D",                              hl.dsp.window.fullscreen({ mode = 1 }), { description = "Maximizar" })
 hl.bind(mainMod .. " + ALT + Space",                    hl.dsp.window.float({ action = "toggle" }), { description = "Alternar flotante" })
@@ -114,7 +113,7 @@ hl.bind(mainMod .. " + S",                              hl.dsp.workspace.toggle_
 hl.bind("CONTROL + " .. mainMod .. " + SHIFT + Up",     hl.dsp.window.move({ workspace = "special" }), { description = "Enviar al scratchpad" })
 hl.bind("CONTROL + " .. mainMod .. " + SHIFT + Down",   hl.dsp.window.move({ workspace = "e+0" }), { description = "Sacar del scratchpad" })
 hl.bind(mainMod .. " + ALT + S",                        hl.dsp.window.move({ workspace = "special" }), { description = "Enviar al scratchpad" })
-hl.bind(mainMod .. " + X",                              hl.dsp.window.move({ workspace = "special" }), { description = "Minimizar (Super+S para verla)" })
+hl.bind(mainMod .. " + X",                              hl.dsp.window.move({ workspace = "special", follow = false }), { description = "Minimizar (Super+S para verla)" })
 
 --------------------------------------------------------------------------------
 ---- 👥 GRUPOS DE VENTANAS
@@ -122,12 +121,12 @@ hl.bind(mainMod .. " + X",                              hl.dsp.window.move({ wor
 
 -- 5. Grupos de ventanas
 hl.bind("ALT + Tab",                                    hl.dsp.window.cycle_next(), { description = "Ciclar ventanas" })
-hl.bind("SHIFT + ALT + Tab",                            hl.dsp.exec_cmd("hyprctl dispatch changegroupactive b"), { description = "Pestaña anterior" })
-hl.bind("CONTROL + ALT + Tab",                          hl.dsp.exec_cmd("hyprctl dispatch changegroupactive f"), { description = "Pestaña siguiente" })
-hl.bind("CONTROL + SHIFT + ALT + Tab",                  hl.dsp.exec_cmd("hyprctl dispatch changegroupactive b"), { description = "Pestaña anterior" })
-hl.bind(mainMod .. " + comma",                          hl.dsp.exec_cmd("hyprctl dispatch togglegroup"), { description = "Crear o quitar grupo" })
-hl.bind(mainMod .. " + U",                              hl.dsp.exec_cmd("hyprctl dispatch moveoutofgroup"), { description = "Sacar del grupo" })
-hl.bind(mainMod .. " + SHIFT + comma",                  hl.dsp.exec_cmd("hyprctl dispatch lockactivegroup toggle"), { description = "Bloquear grupo" })
+hl.bind("SHIFT + ALT + Tab",                            hl.dsp.group.prev(), { description = "Pestaña anterior" })
+hl.bind("CONTROL + ALT + Tab",                          hl.dsp.group.next(), { description = "Pestaña siguiente" })
+hl.bind("CONTROL + SHIFT + ALT + Tab",                  hl.dsp.group.prev(), { description = "Pestaña anterior" })
+hl.bind(mainMod .. " + comma",                          hl.dsp.group.toggle(), { description = "Crear o quitar grupo" })
+hl.bind(mainMod .. " + U",                              hl.dsp.window.move({ out_of_group = true }), { description = "Sacar del grupo" })
+hl.bind(mainMod .. " + SHIFT + comma",                  hl.dsp.group.lock(), { description = "Bloquear grupo" })
 
 --------------------------------------------------------------------------------
 ---- 🚀 APLICACIONES

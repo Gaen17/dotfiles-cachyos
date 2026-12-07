@@ -8,7 +8,7 @@ Configuración para **CachyOS** con **Hyprland + Noctalia**, pensada para jugar:
 git clone https://github.com/Gaen17/dotfiles-cachyos.git ~/dotfiles-cachyos && ~/dotfiles-cachyos/install.sh
 ```
 
-Ejecútalo como tu usuario normal (sin `sudo`). Te pedirá la contraseña una vez y confirmación para instalar los paquetes.
+Ejecútalo como tu usuario normal (sin `sudo`). Te pedirá tu contraseña y confirmación para instalar los paquetes.
 
 Funciona tanto si instalaste CachyOS con KDE Plasma como con Hyprland. Si vienes de KDE, KDE sigue instalado: en la pantalla de inicio de sesión puedes elegir **Plasma** o **Hyprland (uwsm-managed)**.
 
@@ -20,7 +20,7 @@ Funciona tanto si instalaste CachyOS con KDE Plasma como con Hyprland. Si vienes
 | Gaming | Steam, Heroic, Lutris, Faugus, MangoHud, Gamescope, GameMode, Proton-CachyOS, Wine |
 | Apps | Zen Browser, Vesktop, OBS Studio, mpv, qBittorrent |
 | Terminal | kitty, fish, starship, eza, zoxide |
-| IA | Gentle AI + OpenCode |
+| IA | OpenCode + Gentle AI |
 
 ## Qué configura
 
@@ -42,7 +42,7 @@ Antes de reemplazar cualquier archivo, el script guarda una copia en `~/.config/
 | `Super + W` | Navegador |
 | `Super + E` | Archivos |
 | `Super + Q` | Cerrar ventana |
-| `Super + X` | Minimizar ventana (`Super + S` para verla) |
+| `Super + X` | Minimizar ventana (`Super + S` para verla, `Ctrl + Super + Shift + ↓` para devolverla) |
 | `Super + D` / `Super + F` | Maximizar / pantalla completa |
 | `Super + 1…0` | Cambiar de escritorio |
 | `Super + Alt + 1…0` | Enviar la ventana a otro escritorio |

@@ -16,8 +16,8 @@ PACKAGES=(
     zen-browser-bin vesktop-bin obs-studio mpv qbittorrent
     # Terminal
     fish starship eza zoxide kitty
-    # Needed by Gentle AI / OpenCode
-    git curl nodejs npm
+    # OpenCode + what Gentle AI needs
+    opencode git curl nodejs npm
 )
 
 info() { printf '\n\033[1;35m==> %s\033[0m\n' "$*"; }

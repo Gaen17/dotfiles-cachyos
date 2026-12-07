@@ -12,7 +12,6 @@ if status is-interactive
     command -v eza &> /dev/null && alias ls='eza --icons --group-directories-first -1'
 
     # Git abbreviations
-    abbr lg 'lazygit'
     abbr gd 'git diff'
     abbr ga 'git add .'
     abbr gc 'git commit -am'
