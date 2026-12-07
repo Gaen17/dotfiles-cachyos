@@ -1,0 +1,41 @@
+# Stand Up - reminds you to get up and walk every few minutes (lower back care).
+# Cycle: sitting countdown -> alert that waits for a confirmation -> walking countdown -> repeat.
+# Widget clicks: left = "I stood up" (or resume), right = pause/resume.
+# The timer runs in the [[service]] for the whole session; the [[widget]] only displays it.
+# IPC: noctalia msg plugin gaen17/stand-up:service all <stood-up|pause>
+
+id = "gaen17/stand-up"
+name = "Stand Up"
+version = "1.0.0"
+plugin_api = 56
+author = "gaen17"
+license = "MIT"
+icon = "walk"
+description = "Reminds you to stand up and walk; the alert stays until you confirm you got up."
+tags = ["health", "bar", "utility"]
+
+[[setting]]
+key = "sit_minutes"
+type = "int"
+label_key = "settings.sit_minutes.label"
+description_key = "settings.sit_minutes.description"
+default = 40
+min = 1
+max = 120
+
+[[setting]]
+key = "walk_minutes"
+type = "int"
+label_key = "settings.walk_minutes.label"
+description_key = "settings.walk_minutes.description"
+default = 5
+min = 1
+max = 30
+
+[[service]]
+id = "service"
+entry = "service.luau"
+
+[[widget]]
+id = "widget"
+entry = "widget.luau"

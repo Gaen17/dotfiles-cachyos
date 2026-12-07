@@ -1,0 +1,27 @@
+{
+  "bar": {
+    "alert": "Stand up!",
+    "paused": "Paused"
+  },
+  "notify": {
+    "alert-title": "Time to stand up",
+    "alert-body": "Your lower back needs a break: walk for a few minutes.",
+    "action-stood-up": "I stood up",
+    "done-title": "Break done",
+    "done-body": "Nice work! The sitting timer started again."
+  },
+  "tooltip": {
+    "walks-today": "Walks today",
+    "help": "Click: I stood up · Right click: pause/resume"
+  },
+  "settings": {
+    "sit_minutes": {
+      "label": "Minutes sitting",
+      "description": "Minutes before the stand-up alert."
+    },
+    "walk_minutes": {
+      "label": "Minutes walking",
+      "description": "Length of the walking break."
+    }
+  }
+}

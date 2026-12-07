@@ -1,0 +1,27 @@
+{
+  "bar": {
+    "alert": "¡Levántate!",
+    "paused": "En pausa"
+  },
+  "notify": {
+    "alert-title": "Hora de levantarte",
+    "alert-body": "Tu zona lumbar necesita un descanso: camina unos minutos.",
+    "action-stood-up": "Ya me levanté",
+    "done-title": "Descanso terminado",
+    "done-body": "¡Bien hecho! El contador volvió a empezar."
+  },
+  "tooltip": {
+    "walks-today": "Caminatas hoy",
+    "help": "Clic: ya me levanté · Clic derecho: pausar/reanudar"
+  },
+  "settings": {
+    "sit_minutes": {
+      "label": "Minutos sentado",
+      "description": "Minutos antes del aviso para levantarte."
+    },
+    "walk_minutes": {
+      "label": "Minutos caminando",
+      "description": "Duración de la caminata."
+    }
+  }
+}

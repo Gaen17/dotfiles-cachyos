@@ -11,6 +11,7 @@ hl.bind("CONTROL + ALT + Delete",                       hl.dsp.exec_cmd("noctali
 hl.bind(mainMod .. " + N",                              hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"), { description = "Centro de control" })
 hl.bind("CONTROL + ALT + C",                            hl.dsp.exec_cmd("noctalia msg notification-clear-active"), { description = "Limpiar avisos" })
 hl.bind(mainMod .. " + Tab",                            hl.dsp.exec_cmd("noctalia msg window-switcher hold"), { description = "Cambiar de ventana" })
+hl.bind(mainMod .. " + F1",                             hl.dsp.exec_cmd("noctalia msg panel-toggle kenn/keybind-cheatsheet:cheatsheet"), { description = "Ver atajos" })
 hl.bind(mainMod .. " + L",                              hl.dsp.exec_cmd("noctalia msg session lock"), { description = "Bloquear pantalla" })
 hl.bind("CONTROL + " .. mainMod .. " + SHIFT + R",      hl.dsp.exec_cmd("noctalia msg config-reload"), { release = true, description = "Recargar Noctalia" })
 hl.bind(mainMod .. " + ALT + W",                        hl.dsp.exec_cmd("noctalia msg desktop-widgets-toggle"), { description = "Alternar widgets" })
@@ -113,7 +114,19 @@ hl.bind(mainMod .. " + S",                              hl.dsp.workspace.toggle_
 hl.bind("CONTROL + " .. mainMod .. " + SHIFT + Up",     hl.dsp.window.move({ workspace = "special" }), { description = "Enviar al scratchpad" })
 hl.bind("CONTROL + " .. mainMod .. " + SHIFT + Down",   hl.dsp.window.move({ workspace = "e+0" }), { description = "Sacar del scratchpad" })
 hl.bind(mainMod .. " + ALT + S",                        hl.dsp.window.move({ workspace = "special" }), { description = "Enviar al scratchpad" })
-hl.bind(mainMod .. " + X",                              hl.dsp.window.move({ workspace = "special", follow = false }), { description = "Minimizar (Super+S para verla)" })
+-- Minimize like Windows: hides the focused window; on a minimized window (shown with Super+S) it brings it back
+local function toggleMinimize()
+    local win = hl.get_active_window()
+    if not win then return end
+    if win.workspace and win.workspace.special then
+        local ws = hl.get_active_workspace()
+        hl.dispatch(hl.dsp.window.move({ workspace = ws and ws.addressable_name or "e+0" }))
+        if hl.get_active_special_workspace() then hl.dispatch(hl.dsp.workspace.toggle_special()) end
+    else
+        hl.dispatch(hl.dsp.window.move({ workspace = "special", follow = false }))
+    end
+end
+hl.bind(mainMod .. " + X", toggleMinimize, { description = "Minimizar o restaurar ventana" })
 
 --------------------------------------------------------------------------------
 ---- 👥 GRUPOS DE VENTANAS
@@ -150,6 +163,7 @@ hl.bind("Print",                                        hl.dsp.exec_cmd("noctali
 hl.bind(mainMod .. " + SHIFT + S",                      hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"), { description = "Captura de región" })
 hl.bind(mainMod .. " + SHIFT + W",                      hl.dsp.exec_cmd("hyprshot -m window --clipboard-only"), { description = "Captura de ventana" })
 hl.bind(mainMod .. " + Print",                          hl.dsp.exec_cmd("hyprshot -m output"), { description = "Captura de pantalla" })
+hl.bind(mainMod .. " + SHIFT + R",                      hl.dsp.exec_cmd("noctalia msg plugin noctalia/screen_recorder:service all toggle"), { description = "Grabar / detener grabación" })
 hl.bind(mainMod .. " + SHIFT + ALT + S",                hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"), { description = "Captura completa" })
 hl.bind(mainMod .. " + SHIFT + X",                      hl.dsp.exec_cmd("hyprpicker -a -n"), { description = "Selector de color" })
 

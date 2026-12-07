@@ -10,6 +10,8 @@ PACKAGES=(
     cachyos-hypr-noctalia
     # Tools used by the keybinds
     hyprshot playerctl pavucontrol
+    # Noctalia plugins: screen recorder and update checker
+    gpu-screen-recorder pacman-contrib paru
     # Gaming: Steam, Heroic, Lutris, Faugus, MangoHud, Gamescope, Proton-CachyOS, Wine
     cachyos-gaming-meta cachyos-gaming-applications gamemode lib32-gamemode
     # Apps
@@ -56,19 +58,26 @@ fi
 info "Copiando la configuración base de CachyOS para Hyprland (sin reemplazar archivos existentes)"
 cp -r --update=none /etc/skel/. "$HOME/"
 
+# Copy every file of a repo folder into a destination, backing up files that differ.
+install_tree() {
+    local src="$1" dest_root="$2" backup_root="$3"
+    cd "$src"
+    while IFS= read -r -d '' file; do
+        rel="${file#./}"
+        dest="$dest_root/$rel"
+        if [[ -e "$dest" ]] && ! cmp -s "$file" "$dest"; then
+            mkdir -p "$backup_root/$(dirname "$rel")"
+            cp -a "$dest" "$backup_root/$rel"
+        fi
+        mkdir -p "$(dirname "$dest")"
+        cp "$file" "$dest"
+        echo "  $rel"
+    done < <(find . -type f -print0)
+}
+
 info "Copiando las configuraciones de este repo (respaldo en $BACKUP_DIR)"
-cd "$REPO_DIR/config"
-while IFS= read -r -d '' file; do
-    rel="${file#./}"
-    dest="$HOME/.config/$rel"
-    if [[ -e "$dest" ]] && ! cmp -s "$file" "$dest"; then
-        mkdir -p "$BACKUP_DIR/$(dirname "$rel")"
-        cp -a "$dest" "$BACKUP_DIR/$rel"
-    fi
-    mkdir -p "$(dirname "$dest")"
-    cp "$file" "$dest"
-    echo "  $rel"
-done < <(find . -type f -print0)
+install_tree "$REPO_DIR/config" "$HOME/.config" "$BACKUP_DIR"
+install_tree "$REPO_DIR/local/share" "$HOME/.local/share" "$BACKUP_DIR/local-share"
 
 info "Instalando Gentle AI y OpenCode"
 if [[ ! -x "$HOME/.local/bin/gentle-ai" ]]; then
@@ -78,6 +87,14 @@ fi
 
 if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] && command -v hyprctl &> /dev/null; then
     hyprctl reload > /dev/null
+fi
+
+# Plugins listed in config/noctalia/config.toml; enabling them here applies them right away
+if pgrep -x noctalia > /dev/null; then
+    for plugin in kenn/keybind-cheatsheet yuuto/arch-updater noctalia/screen_recorder gaen17/stand-up; do
+        noctalia msg plugins enable "$plugin" > /dev/null || echo "  No se pudo activar $plugin; actívalo en Super + Z → Plugins."
+    done
+    noctalia msg config-reload > /dev/null
 fi
 
 info "¡Listo!"

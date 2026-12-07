@@ -1,0 +1,145 @@
+# Noctalia: floating "HUD" bar, dock on the right and plugins.
+# Changes made in Noctalia's settings window (Super + Z) are saved to
+# ~/.local/state/noctalia/settings.toml and take priority over this file.
+
+[bar.default]
+auto_hide = false
+background_opacity = 0.6
+border = "outline_variant"
+border_width = 1.0
+capsule_group = [
+    { accordion = false, enabled = true, fill = "surface_container", id = "island", members = [ "audio_visualizer", "clock", "media", "audio_visualizer_r" ], opacity = 0.85, padding = 8.0 },
+    { accordion = true, accordion_direction = "start", enabled = true, fill = "on_secondary", id = "g1", members = [ "sysmon_3", "temp", "sysmon_2" ], opacity = 0.85, padding = 6.0 },
+    { accordion = false, enabled = true, fill = "surface_container", id = "quick", members = [ "stand_up", "tray", "notifications" ], opacity = 0.85, padding = 6.0 },
+    { accordion = true, accordion_direction = "start", enabled = true, fill = "surface_container", id = "sys", members = [ "volume", "network", "arch_updates", "session" ], opacity = 0.85, padding = 6.0 }
+]
+center = [ "group:island" ]
+concave_edge_corners = false
+end = [ "group:g1", "screen_rec", "group:quick", "group:sys" ]
+margin_edge = 8
+margin_ends = 8
+margin_opposite_edge = 8
+radius = 10
+reserve_space = true
+shadow = false
+show_on_workspace_switch = false
+smart_auto_hide = false
+start = [ "launcher", "workspaces", "taskbar" ]
+widget_spacing = 5
+
+[dock]
+auto_hide = true
+enabled = true
+position = "right"
+reserve_space = false
+
+[plugins]
+enabled = [ "kenn/keybind-cheatsheet", "yuuto/arch-updater", "noctalia/screen_recorder", "gaen17/stand-up" ]
+
+[plugin_settings."gaen17/stand-up"]
+sit_minutes = 40
+walk_minutes = 5
+
+[plugin_settings."kenn/keybind-cheatsheet"]
+cheatsheet_layer = "overlay"
+compositor = "hyprland"
+
+[plugin_settings."noctalia/screen_recorder"]
+hide_inactive = true
+video_source = "focused"
+
+[plugin_settings."yuuto/arch-updater"]
+auto_check_hours = 168
+
+[widget.launcher]
+color = "secondary"
+
+[widget.workspaces]
+active_pill_size = 2.5
+capsule = true
+capsule_fill = "on_primary"
+capsule_opacity = 0.85
+inactive_pill_size = 1.0
+pill_scale = 0.80
+show_labels = false
+
+[widget.taskbar]
+show_window_title = false
+show_active_indicator = true
+only_active_workspace = true
+group_by_workspace = false
+item_spacing = 6
+icon_scale = 1.0
+
+[widget.audio_visualizer]
+anchor = false
+bands = 16
+centered = true
+color_1 = "primary"
+color_2 = "secondary"
+mirrored = true
+show_wave = false
+type = "audio_visualizer"
+width = 48
+
+[widget.audio_visualizer_r]
+bands = 16
+centered = true
+color_1 = "primary"
+color_2 = "secondary"
+mirrored = true
+show_wave = false
+type = "audio_visualizer"
+width = 48
+
+[widget.clock]
+color = "primary"
+format = "{:%H:%M %A %d/%m/%Y}"
+tooltip_format = "{:%A %d de %B de %Y}"
+
+[widget.media]
+hide_when_idle = true
+hide_when_no_media = true
+max_length = 180
+show_progress = true
+title_scroll = "on_hover"
+
+[widget.sysmon_3]
+glyph = "cpu-2"
+stat = "ram_used"
+type = "sysmon"
+
+[widget.temp]
+show_value = false
+
+[widget.sysmon_2]
+glyph = "gpu-usage"
+show_value = false
+stat = "gpu_temp"
+type = "sysmon"
+
+[widget.screen_rec]
+type = "noctalia/screen_recorder:recorder"
+
+[widget.stand_up]
+type = "gaen17/stand-up:widget"
+
+[widget.tray]
+capsule = false
+capsule_fill = "on_secondary"
+
+[widget.notifications]
+color = "secondary"
+
+[widget.volume]
+color = "secondary"
+
+[widget.network]
+color = "secondary"
+show_label = false
+
+[widget.arch_updates]
+type = "yuuto/arch-updater:widget"
+
+[widget.session]
+color = "secondary"
